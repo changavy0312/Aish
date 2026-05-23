@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aish's Hen Do · Valencia '26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff0f4; --bg-deep: #ffe0ec;
+    --pink-50: #fff5f8; --pink-100: #ffd6e5; --pink-200: #ffb3d1;
+    --pink-300: #ff8fbe; --pink-400: #ff5fa2; --pink-500: #ec3b89;
+    --pink-600: #c41e6a; --pink-700: #8e1450;
+    --ink: #2a0a1f; --cream: #fff8ef; --gold: #d4a574;
+    --space: #1a0b2e; --space-mid: #3d1654;
+    --shadow-soft: 0 10px 30px -10px rgba(196, 30, 106, 0.25);
+    --shadow-hard: 0 20px 60px -20px rgba(142, 20, 80, 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif; background: var(--bg);
+    color: var(--ink); overflow-x: hidden; line-height: 1.5;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 40px; background: rgba(255, 240, 244, 0.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(196, 30, 106, 0.1);
+  }
+  .logo {
+    font-family: 'Fraunces', serif; font-weight: 900; font-style: italic;
+    font-size: 22px; color: var(--pink-600); letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--ink); text-decoration: none; font-size: 14px;
+    font-weight: 500; transition: color 0.2s; cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--pink-500); }
+  .nav-cta {
+    background: var(--pink-500); color: white !important;
+    padding: 10px 20px; border-radius: 100px; transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--pink-600); transform: translateY(-1px); }
+
+  /* Sync status pill in nav */
+  .sync-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 100px;
+    font-size: 11px; font-weight: 600;
+    background: var(--pink-50); color: var(--pink-700);
+    border: 1px solid var(--pink-200);
+  }
+  .sync-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--pink-300); animation: pulse 2s ease-in-out infinite;
+  }
+  .sync-status.live .sync-dot { background: #2ea043; }
+  .sync-status.local .sync-dot { background: var(--gold); }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh; padding: 120px 40px 80px;
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(255, 143, 190, 0.5), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 80%, rgba(212, 165, 116, 0.3), transparent),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  }
+  .floater { position: absolute; border-radius: 50%; pointer-events: none; }
+  .planet-1 {
+    width: 180px; height: 180px; top: 12%; right: 8%;
+    background: radial-gradient(circle at 30% 30%, var(--pink-200), var(--pink-500) 60%, var(--pink-700));
+    box-shadow: inset -20px -20px 40px rgba(0,0,0,0.2), 0 0 60px rgba(255, 95, 162, 0.4);
+    animation: float 8s ease-in-out infinite;
+  }
+  .planet-1::before {
+    content: ''; position: absolute;
+    width: 280px; height: 50px;
+    border: 2px solid var(--pink-300); border-radius: 50%;
+    top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-20deg); opacity: 0.6;
+  }
+  .planet-2 {
+    width: 80px; height: 80px; bottom: 18%; left: 5%;
+    background: radial-gradient(circle at 35% 35%, #fff, var(--gold));
+    box-shadow: 0 0 40px rgba(212, 165, 116, 0.5);
+    animation: float 6s ease-in-out infinite reverse;
+  }
+  .star {
+    position: absolute; background: var(--pink-400);
+    width: 4px; height: 4px; border-radius: 50%;
+    box-shadow: 0 0 10px var(--pink-300);
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  .hero-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 32px; flex-wrap: wrap; gap: 16px;
+  }
+  .today-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px;
+    background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px);
+    border-radius: 100px; font-size: 12px; font-weight: 600;
+    color: var(--pink-600); letter-spacing: 0.15em; text-transform: uppercase;
+    border: 1px solid rgba(196, 30, 106, 0.15);
+  }
+  .today-pill::before { content: '✦'; color: var(--gold); }
+
+  .countdown { display: flex; gap: 12px; }
+  .cd-box {
+    background: white; border: 1px solid rgba(196, 30, 106, 0.15);
+    border-radius: 16px; padding: 10px 16px; text-align: center;
+    min-width: 70px; box-shadow: var(--shadow-soft);
+  }
+  .cd-num {
+    font-family: 'Fraunces', serif; font-size: 28px; font-weight: 900;
+    color: var(--pink-600); line-height: 1;
+  }
+  .cd-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--pink-700);
+    margin-top: 4px; opacity: 0.7;
+  }
+
+  h1.hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(56px, 9vw, 140px);
+    font-weight: 900; line-height: 0.9; letter-spacing: -0.04em;
+    color: var(--ink); margin-bottom: 20px;
+  }
+  h1.hero-title .italic {
+    font-style: italic; font-weight: 300; color: var(--pink-500); display: block;
+  }
+  h1.hero-title .script {
+    font-family: 'Caveat', cursive; font-weight: 700; color: var(--pink-600);
+    font-size: 0.6em; font-style: normal; transform: rotate(-3deg); display: inline-block;
+  }
+  .hero-sub {
+    font-size: 18px; max-width: 540px; color: var(--pink-700); margin-top: 24px;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 40px;
+    margin-top: 40px; padding-top: 32px;
+    border-top: 1px solid rgba(196, 30, 106, 0.15); max-width: 900px;
+  }
+  .meta-item .label {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pink-600); margin-bottom: 6px; font-weight: 600;
+  }
+  .meta-item .value {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--ink);
+  }
+  .hero-cta-row { display: flex; gap: 16px; margin-top: 48px; flex-wrap: wrap; }
+  .btn-primary, .btn-secondary {
+    padding: 16px 32px; border-radius: 100px;
+    font-size: 15px; font-weight: 600; border: none; cursor: pointer;
+    transition: all 0.3s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover {
+    background: var(--pink-600); transform: translateY(-2px); box-shadow: var(--shadow-hard);
+  }
+  .btn-secondary {
+    background: transparent; color: var(--ink); border: 1.5px solid var(--ink);
+  }
+  .btn-secondary:hover { background: var(--ink); color: var(--bg); }
+
+  /* ===== SECTION COMMON ===== */
+  .section-header {
+    max-width: 1200px; margin: 0 auto 60px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 30px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; max-width: 600px;
+  }
+  .section-title em { font-style: italic; color: var(--pink-500); font-weight: 400; }
+  .section-sub { max-width: 380px; color: var(--pink-700); font-size: 16px; line-height: 1.6; }
+
+  /* ===== VIBES ===== */
+  .vibes { padding: 120px 40px; background: var(--cream); position: relative; }
+  .vibe-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+  }
+  .vibe-card {
+    border-radius: 24px; overflow: hidden; position: relative;
+    min-height: 200px; display: flex; align-items: flex-end;
+    padding: 20px; transition: transform 0.4s ease; cursor: pointer;
+  }
+  .vibe-card:hover { transform: translateY(-6px); }
+  .vibe-card .label {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; color: var(--pink-600);
+    letter-spacing: 0.05em; z-index: 2; position: relative;
+  }
+  .vibe-1 { grid-column: span 7; min-height: 380px; }
+  .vibe-2 { grid-column: span 5; min-height: 380px; }
+  .vibe-3, .vibe-4, .vibe-5 { grid-column: span 4; min-height: 280px; }
+
+  .vibe-beach {
+    background:
+      linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.3) 100%),
+      linear-gradient(180deg, #ffb3d1 0%, #ff8fbe 40%, #ffe0ec 70%, #f5e6d3 100%);
+  }
+  .vibe-beach::after {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(255, 240, 180, 0.6) 0%, transparent 8%),
+      radial-gradient(ellipse at 50% 70%, rgba(255, 143, 190, 0.4) 0%, transparent 50%);
+  }
+  .vibe-space {
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(255, 143, 190, 0.6) 0%, transparent 50%),
+      linear-gradient(135deg, #1a0b2e 0%, #3d1654 50%, #8e1450 100%);
+  }
+  .vibe-space::after {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, white 1px, transparent 1px),
+      radial-gradient(circle at 60% 70%, white 1px, transparent 1px),
+      radial-gradient(circle at 80% 20%, white 1px, transparent 1px),
+      radial-gradient(circle at 30% 80%, white 1px, transparent 1px),
+      radial-gradient(circle at 50% 50%, white 2px, transparent 2px);
+  }
+  .vibe-paella { background: linear-gradient(135deg, #d4a574 0%, #ec3b89 100%); }
+  .vibe-paella::after {
+    content: '🥘'; font-size: 100px; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -60%); opacity: 0.9;
+  }
+  .vibe-sangria { background: linear-gradient(135deg, #ff5fa2 0%, #c41e6a 100%); }
+  .vibe-sangria::after {
+    content: '🍷'; font-size: 100px; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -60%); opacity: 0.9;
+  }
+  .vibe-dance { background: linear-gradient(135deg, #8e1450 0%, #1a0b2e 100%); }
+  .vibe-dance::after {
+    content: '💃'; font-size: 100px; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -60%);
+  }
+
+  /* ===== ITINERARY ===== */
+  .itinerary { padding: 120px 40px; background: var(--bg); }
+  .itin-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .day-card {
+    background: white; border-radius: 32px; padding: 32px;
+    border: 1px solid rgba(196, 30, 106, 0.1);
+    box-shadow: var(--shadow-soft); transition: transform 0.3s;
+  }
+  .day-card:hover { transform: translateY(-4px); }
+  .day-num {
+    font-family: 'Caveat', cursive; font-size: 56px;
+    color: var(--pink-500); line-height: 1;
+  }
+  .day-date {
+    font-size: 13px; color: var(--pink-700);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 24px; font-weight: 600;
+  }
+  .day-card h3 {
+    font-family: 'Fraunces', serif; font-size: 28px;
+    font-weight: 700; margin-bottom: 20px; line-height: 1.1;
+  }
+  .day-card ul { list-style: none; }
+  .day-card li {
+    padding: 12px 0; border-bottom: 1px dashed rgba(196, 30, 106, 0.2);
+    font-size: 14px; color: var(--ink); display: flex; gap: 12px;
+  }
+  .day-card li:last-child { border-bottom: none; }
+  .day-card li .time {
+    font-weight: 600; color: var(--pink-600); flex-shrink: 0; width: 56px;
+  }
+
+  /* ===== ITINERARY SIGN-OFF & DIETARY ===== */
+  .signoff-panel, .diet-panel {
+    max-width: 1200px; margin: 32px auto 0;
+    background: white; border-radius: 28px;
+    padding: 28px 32px;
+    border: 1.5px solid rgba(196, 30, 106, 0.15);
+    box-shadow: var(--shadow-soft);
+  }
+  .signoff-panel { border-color: var(--pink-300); }
+  .diet-panel {
+    background: linear-gradient(135deg, var(--cream), var(--pink-50));
+    margin-top: 20px;
+  }
+  .signoff-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .signoff-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--pink-600); margin-bottom: 6px;
+  }
+  .signoff-head h3 {
+    font-family: 'Fraunces', serif; font-size: 20px;
+    font-weight: 600; line-height: 1.3; max-width: 540px;
+  }
+  .signoff-count {
+    background: var(--pink-100); color: var(--pink-700);
+    padding: 8px 16px; border-radius: 100px;
+    font-size: 13px; font-weight: 700;
+    white-space: nowrap;
+  }
+  .signoff-count.complete {
+    background: #d4f5d4; color: #1e6a1e;
+  }
+
+  /* Diet form grid */
+  .diet-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .diet-row {
+    background: white; border-radius: 16px; padding: 14px;
+    border: 1.5px solid rgba(196, 30, 106, 0.1);
+    transition: all 0.2s;
+  }
+  .diet-row.filled {
+    border-color: var(--pink-400);
+    background: linear-gradient(135deg, white, var(--pink-50));
+  }
+  .diet-row.bride {
+    background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+    color: white; border-color: var(--pink-700);
+  }
+  .diet-row-head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+  .diet-row-head .avatar { width: 32px; height: 32px; font-size: 12px; }
+  .diet-row.bride .avatar {
+    background: linear-gradient(135deg, var(--gold), white);
+    color: var(--pink-700);
+  }
+  .diet-row-name { font-weight: 700; font-size: 14px; }
+  .diet-tags {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px;
+  }
+  .diet-tag {
+    font-size: 10px; padding: 3px 8px; border-radius: 100px;
+    background: var(--pink-100); color: var(--pink-700);
+    cursor: pointer; border: 1px solid transparent;
+    font-weight: 600; transition: all 0.15s;
+    user-select: none;
+  }
+  .diet-tag:hover { background: var(--pink-200); }
+  .diet-tag.active {
+    background: var(--pink-500); color: white;
+  }
+  .diet-row.bride .diet-tag {
+    background: rgba(255,255,255,0.2); color: white;
+  }
+  .diet-row.bride .diet-tag.active {
+    background: white; color: var(--pink-700);
+  }
+  .diet-notes {
+    width: 100%; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--pink-200); background: var(--pink-50);
+    font-family: 'Inter', sans-serif; font-size: 12px;
+    color: var(--ink); resize: vertical; min-height: 36px; outline: none;
+  }
+  .diet-row.bride .diet-notes {
+    background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.3);
+    color: white;
+  }
+  .diet-row.bride .diet-notes::placeholder { color: rgba(255,255,255,0.6); }
+  .diet-notes:focus { border-color: var(--pink-500); }
+
+  /* ===== MISSION CONTROL ===== */
+  .mc-sec { padding: 120px 40px; background: var(--cream); }
+
+  /* Overview cards */
+  .mc-overview {
+    max-width: 1200px; margin: 0 auto 32px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  .mc-card {
+    background: white; border-radius: 22px; padding: 22px 24px;
+    border: 1.5px solid rgba(196, 30, 106, 0.1);
+    box-shadow: var(--shadow-soft); position: relative; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .mc-card:hover { transform: translateY(-3px); }
+  .mc-card.fires {
+    background: linear-gradient(135deg, #c41e6a 0%, #8e1450 100%);
+    color: white; border-color: var(--pink-700);
+  }
+  .mc-card.fires::after {
+    content: '🔥'; position: absolute;
+    top: -8px; right: 12px; font-size: 60px; opacity: 0.18;
+  }
+  .mc-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--pink-600); margin-bottom: 8px;
+  }
+  .mc-card.fires .mc-label { color: var(--pink-200); }
+  .mc-num {
+    font-family: 'Fraunces', serif;
+    font-size: 48px; font-weight: 900;
+    line-height: 1; color: var(--ink); margin-bottom: 6px;
+  }
+  .mc-card.fires .mc-num { color: white; }
+  .mc-num .small { font-size: 22px; opacity: 0.6; }
+  .mc-sub {
+    font-size: 12px; color: var(--pink-700); opacity: 0.85; line-height: 1.4;
+  }
+  .mc-card.fires .mc-sub { color: rgba(255,255,255,0.85); }
+  .mc-mini-bar {
+    height: 6px; background: rgba(196, 30, 106, 0.12);
+    border-radius: 100px; overflow: hidden; margin-top: 10px;
+  }
+  .mc-mini-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--pink-400), var(--gold));
+    border-radius: 100px; transition: width 1s ease;
+  }
+
+  /* View toggle */
+  .view-toggle {
+    max-width: 1200px; margin: 0 auto 24px;
+    display: flex; gap: 6px; padding: 6px;
+    background: white; border-radius: 100px;
+    width: fit-content; box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(196, 30, 106, 0.1);
+  }
+  .view-btn {
+    padding: 10px 24px; border-radius: 100px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    color: var(--ink); border: none; background: transparent;
+  }
+  .view-btn.active {
+    background: var(--ink); color: white;
+  }
+
+  /* Phases */
+  .phase-bar {
+    max-width: 1200px; margin: 0 auto 40px;
+    display: flex; gap: 8px;
+  }
+  .phase {
+    flex: 1; background: white;
+    border-radius: 20px; padding: 20px;
+    border: 2px solid rgba(196, 30, 106, 0.1);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .phase:hover { border-color: var(--pink-300); transform: translateY(-3px); }
+  .phase.active {
+    background: var(--ink); color: white; border-color: var(--ink);
+  }
+  .phase.active .phase-label, .phase.active .phase-count { color: var(--pink-200); }
+  .phase-num {
+    font-family: 'Fraunces', serif; font-size: 32px; font-weight: 900;
+    line-height: 1; margin-bottom: 6px;
+  }
+  .phase-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .phase-label {
+    font-size: 11px; color: var(--pink-700);
+    letter-spacing: 0.05em; opacity: 0.8;
+  }
+  .phase-count {
+    font-size: 11px; color: var(--pink-600);
+    margin-top: 8px; font-weight: 600;
+  }
+
+  .phase-detail {
+    max-width: 1200px; margin: 0 auto 40px;
+    background: linear-gradient(135deg, var(--pink-100), var(--cream));
+    border-radius: 24px; padding: 28px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .phase-detail h3 {
+    font-family: 'Fraunces', serif; font-size: 28px; font-weight: 700;
+  }
+  .phase-detail p { color: var(--pink-700); font-size: 14px; margin-top: 4px; }
+  .phase-detail .deadline {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--pink-600);
+    background: white; padding: 8px 16px; border-radius: 100px;
+  }
+
+  /* PEOPLE VIEW */
+  .people-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+  }
+  .person-card {
+    background: white; border-radius: 24px; padding: 24px;
+    border: 1.5px solid rgba(196, 30, 106, 0.1);
+    box-shadow: var(--shadow-soft); transition: transform 0.3s;
+  }
+  .person-card:hover { transform: translateY(-3px); }
+  .person-card.bride {
+    background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+    color: white; border-color: var(--pink-700);
+  }
+  .person-card.bride::before {
+    content: '👰‍♀️'; font-size: 32px; position: absolute;
+  }
+  .person-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .person-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-size: 20px; font-weight: 900;
+    flex-shrink: 0;
+  }
+  .person-card.bride .person-avatar {
+    background: linear-gradient(135deg, var(--gold), #fff);
+    color: var(--pink-700);
+  }
+  .person-name {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700;
+    line-height: 1.1;
+  }
+  .person-role {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--pink-600); font-weight: 600; margin-top: 4px;
+  }
+  .person-card.bride .person-role { color: var(--pink-200); }
+  .person-tasks {
+    display: flex; flex-direction: column; gap: 6px;
+    border-top: 1px dashed rgba(196, 30, 106, 0.2);
+    padding-top: 14px; margin-top: 4px;
+  }
+  .person-card.bride .person-tasks { border-top-color: rgba(255,255,255,0.3); }
+  .person-task-mini {
+    font-size: 12px; padding: 8px 12px; border-radius: 10px;
+    background: var(--pink-50); display: flex; gap: 8px;
+    align-items: flex-start;
+  }
+  .person-task-mini.done { opacity: 0.5; text-decoration: line-through; }
+  .person-task-mini .pn {
+    font-weight: 700; color: var(--pink-600); flex-shrink: 0;
+  }
+  .person-card.bride .person-task-mini {
+    background: rgba(255,255,255,0.18); color: white;
+  }
+  .person-stats {
+    display: flex; gap: 12px; margin-top: 12px;
+    font-size: 11px; color: var(--pink-700);
+  }
+  .person-card.bride .person-stats { color: rgba(255,255,255,0.85); }
+  .person-stats .stat {
+    background: var(--pink-50); padding: 4px 10px; border-radius: 100px;
+    font-weight: 600;
+  }
+  .person-card.bride .person-stats .stat {
+    background: rgba(255,255,255,0.18);
+  }
+
+  /* ===== TASKS ===== */
+  .tasks-sec { padding: 120px 40px; background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%); }
+  .tasks-wrap { max-width: 1200px; margin: 0 auto; }
+
+  .filter-banner {
+    background: white;
+    border: 1.5px solid var(--pink-200);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 13px; font-weight: 600;
+    color: var(--pink-700);
+    display: inline-block; margin-bottom: 16px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .filter-row {
+    display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-chip {
+    padding: 8px 18px; background: white;
+    border: 1px solid rgba(196, 30, 106, 0.15);
+    border-radius: 100px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; color: var(--ink);
+  }
+  .filter-chip:hover, .filter-chip.active {
+    background: var(--ink); color: white; border-color: var(--ink);
+  }
+  .add-task-btn {
+    margin-left: auto;
+    padding: 10px 22px; border-radius: 100px;
+    background: var(--pink-500); color: white;
+    border: none; cursor: pointer;
+    font-size: 13px; font-weight: 600;
+    transition: all 0.2s; display: inline-flex;
+    align-items: center; gap: 6px;
+    box-shadow: var(--shadow-soft);
+  }
+  .add-task-btn:hover { background: var(--pink-600); transform: translateY(-1px); }
+
+  /* Task card */
+  .task-grid { display: grid; gap: 14px; }
+  .task-card {
+    background: white; border-radius: 22px;
+    padding: 20px 24px;
+    border: 1.5px solid rgba(196, 30, 106, 0.08);
+    box-shadow: var(--shadow-soft); transition: all 0.2s;
+  }
+  .task-card.done {
+    background: var(--pink-50); opacity: 0.7;
+  }
+  .task-card.done .task-action { text-decoration: line-through; }
+  .task-head {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .task-num {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--ink), var(--pink-700));
+    color: white; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-weight: 900; font-size: 16px;
+  }
+  .task-card.done .task-num {
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  }
+  .task-category {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .cat-Logistics { background: #ffe0ec; color: var(--pink-700); }
+  .cat-Accommodation { background: #e8d5f0; color: #6a1e8e; }
+  .cat-Itinerary { background: #fff3d1; color: #8e6a14; }
+  .cat-Games { background: #d4f5d4; color: #1e6a1e; }
+  .cat-Decor { background: #ffd1d1; color: #c41e1e; }
+  .cat-Comms { background: #d1e5ff; color: #1e4e8e; }
+  .cat-Budget { background: #d1f0e8; color: #1e6a5a; }
+  .cat-Surprises { background: #f0d1e5; color: #8e1e6a; }
+  .cat-Other { background: #f0f0f0; color: #666; }
+
+  .task-action {
+    flex: 1; min-width: 220px;
+    font-family: 'Fraunces', serif;
+    font-size: 19px; font-weight: 600;
+    color: var(--ink); line-height: 1.25;
+  }
+  .task-deadline {
+    font-size: 12px; font-weight: 700;
+    padding: 6px 14px; border-radius: 100px;
+    background: var(--pink-100); color: var(--pink-700);
+  }
+  .task-deadline.urgent { background: #ffd1d1; color: #c41e1e; }
+  .task-deadline.soon { background: #fff3d1; color: #8e6a14; }
+  .task-deadline.done { background: #d4f5d4; color: #1e6a1e; }
+
+  .task-meta-row {
+    display: flex; gap: 24px; margin-top: 12px;
+    align-items: center; flex-wrap: wrap; padding-left: 52px;
+  }
+  .task-desc {
+    font-size: 13px; color: var(--pink-700); opacity: 0.9;
+    flex: 1; min-width: 220px;
+  }
+  .task-links {
+    display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;
+  }
+  .task-link {
+    background: var(--pink-500); color: white !important;
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 600;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.2s;
+  }
+  .task-link:hover {
+    background: var(--pink-600); transform: translateY(-1px);
+  }
+  .task-link.alt { background: var(--ink); }
+  .task-link.alt:hover { background: var(--pink-700); }
+
+  .task-owner-single {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600;
+  }
+  .task-owner-single .label {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--pink-600); font-weight: 600;
+  }
+  .avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+    color: white;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* Group action */
+  .group-actions {
+    margin-top: 16px; padding-top: 16px; padding-left: 52px;
+    border-top: 1px dashed rgba(196, 30, 106, 0.2);
+  }
+  .group-actions-label {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--pink-600); font-weight: 700; margin-bottom: 10px;
+  }
+  .group-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .person-check {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 10px;
+    background: var(--pink-50); cursor: pointer;
+    transition: all 0.15s; font-size: 13px;
+  }
+  .person-check:hover { background: var(--pink-100); }
+  .person-check.checked {
+    background: var(--pink-500); color: white;
+  }
+  .person-check.checked .mini-check {
+    background: white; border-color: white;
+  }
+  .person-check.checked .mini-check::after {
+    content: '✓'; color: var(--pink-500); font-size: 11px; font-weight: bold;
+  }
+  .mini-check {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1.5px solid var(--pink-400);
+    background: white; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .group-progress {
+    font-size: 12px; font-weight: 600; color: var(--pink-600);
+    margin-top: 10px;
+  }
+
+  /* Single-owner check */
+  .task-check-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 12px; padding-left: 52px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .mark-done-btn {
+    padding: 8px 18px; border-radius: 100px;
+    background: white; border: 1.5px solid var(--ink);
+    cursor: pointer; font-size: 12px; font-weight: 600;
+    transition: all 0.2s; color: var(--ink);
+  }
+  .mark-done-btn:hover { background: var(--ink); color: white; }
+  .task-card.done .mark-done-btn {
+    background: var(--pink-500); color: white; border-color: var(--pink-500);
+  }
+
+  /* Comms plan inset (special block) */
+  .comms-plan {
+    margin-top: 12px; padding: 12px 16px; padding-left: 52px;
+    font-size: 12px; color: var(--pink-700);
+  }
+  .comms-plan ul { margin-top: 6px; padding-left: 18px; }
+  .comms-plan li { margin: 3px 0; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(26, 11, 46, 0.7);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 28px;
+    padding: 36px; max-width: 520px; width: 100%;
+    box-shadow: var(--shadow-hard);
+  }
+  .modal h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px; font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .modal p { color: var(--pink-700); font-size: 14px; margin-bottom: 20px; }
+  .form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .form-row label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--pink-600);
+  }
+  .form-row input, .form-row select, .form-row textarea {
+    padding: 10px 14px; border-radius: 12px;
+    border: 1.5px solid var(--pink-200); background: var(--pink-50);
+    font-family: 'Inter', sans-serif; font-size: 14px; color: var(--ink);
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+    border-color: var(--pink-500);
+  }
+  .form-row textarea { resize: vertical; min-height: 60px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+  .modal-actions button {
+    padding: 12px 24px; border-radius: 100px;
+    font-size: 13px; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.2s;
+  }
+  .modal-cancel { background: var(--pink-50); color: var(--pink-700); }
+  .modal-cancel:hover { background: var(--pink-100); }
+  .modal-save { background: var(--ink); color: white; }
+  .modal-save:hover { background: var(--pink-600); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 60px 40px 40px; background: var(--ink);
+    color: var(--pink-200); text-align: center;
+  }
+  footer .logo { color: var(--pink-300); }
+  footer p { margin-top: 16px; font-size: 14px; opacity: 0.6; }
+  footer .heart { color: var(--pink-400); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 14px; }
+    .nav-links a:not(.nav-cta):not(.sync-status) { display: none; }
+    .hero, .vibes, .itinerary, .mc-sec, .tasks-sec { padding-left: 20px; padding-right: 20px; }
+    .vibe-1, .vibe-2 { grid-column: span 12; min-height: 240px; }
+    .vibe-3, .vibe-4, .vibe-5 { grid-column: span 12; }
+    .itin-grid { grid-template-columns: 1fr; }
+    .planet-1 { width: 100px; height: 100px; }
+    .planet-1::before { width: 160px; height: 30px; }
+    .phase-bar { flex-direction: column; }
+    .mc-overview { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mc-num { font-size: 36px; }
+    .countdown { width: 100%; justify-content: flex-start; }
+    .cd-box { min-width: 64px; padding: 8px 12px; }
+    .cd-num { font-size: 22px; }
+    .task-meta-row, .group-actions, .task-check-row, .comms-plan { padding-left: 0; }
+    .add-task-btn { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">aish's hen <span>✦</span> valencia</div>
+  <div class="nav-links">
+    <a onclick="scrollTo2('vibes')">vibes</a>
+    <a onclick="scrollTo2('itinerary')">itinerary</a>
+    <a onclick="scrollTo2('mission-control')">mission control</a>
+    <a onclick="scrollTo2('tasks')">tasks</a>
+    <span class="sync-status local" id="syncStatus">
+      <span class="sync-dot"></span>
+      <span id="syncLabel">Local only</span>
+    </span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="floater planet-1"></div>
+  <div class="floater planet-2"></div>
+  <div class="star" style="top: 25%; left: 15%;"></div>
+  <div class="star" style="top: 40%; left: 80%; animation-delay: 0.5s;"></div>
+  <div class="star" style="top: 60%; left: 25%; animation-delay: 1s;"></div>
+  <div class="star" style="top: 35%; left: 55%; animation-delay: 1.5s;"></div>
+  <div class="star" style="top: 70%; left: 70%; animation-delay: 2s;"></div>
+
+  <div class="hero-content">
+    <div class="top-bar">
+      <div class="today-pill" id="todayPill">Today · Loading…</div>
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-label">days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">hrs</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">min</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">sec</div></div>
+      </div>
+    </div>
+
+    <h1 class="hero-title">
+      Aish is getting <span class="italic">married<span class="script">eek!</span></span>
+    </h1>
+    <p class="hero-sub">
+      Three days of sun, sangria, beach, and stars for our favourite cosmic beach girl.
+      Pack glitter, your best swimsuit, and a sense of mischief.
+    </p>
+
+    <div class="hero-meta">
+      <div class="meta-item"><div class="label">Hens</div><div class="value">10 babes</div></div>
+      <div class="meta-item"><div class="label">Destination</div><div class="value">Valencia 🇪🇸</div></div>
+      <div class="meta-item"><div class="label">Dates</div><div class="value">Fri 24 → Sun 26 Jul</div></div>
+      <div class="meta-item"><div class="label">Vibe</div><div class="value">Beach × Space ✦</div></div>
+    </div>
+
+    <div class="hero-cta-row">
+      <a class="btn-primary" onclick="scrollTo2('mission-control')">mission control →</a>
+      <a class="btn-secondary" onclick="scrollTo2('itinerary')">peek the itinerary</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIBES -->
+<section class="vibes" id="vibes">
+  <div class="section-header">
+    <h2 class="section-title">the <em>vibe</em> we're after.</h2>
+    <p class="section-sub">Picture our bride floating between sun-drenched beaches by day and shimmering galaxy-pink rooftops by night. This is her moment, her cosmos.</p>
+  </div>
+  <div class="vibe-grid">
+    <div class="vibe-card vibe-1 vibe-beach"><span class="label">☀ Malvarrosa Beach</span></div>
+    <div class="vibe-card vibe-2 vibe-space"><span class="label">✦ Rooftop under stars</span></div>
+    <div class="vibe-card vibe-3 vibe-paella"><span class="label">Paella by the sea</span></div>
+    <div class="vibe-card vibe-4 vibe-sangria"><span class="label">Sangria sundown</span></div>
+    <div class="vibe-card vibe-5 vibe-dance"><span class="label">Dancing till dawn</span></div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section class="itinerary" id="itinerary">
+  <div class="section-header">
+    <h2 class="section-title">three <em>perfect</em> days.</h2>
+    <p class="section-sub"><strong>Preliminary draft</strong> — all hens please share inputs on WhatsApp. Changavy will update the itinerary based on inputs. Tick next to your name below once you're fully happy and have no further inputs. We can only proceed to bookings once all names are ticked off.</p>
+  </div>
+  <div class="itin-grid">
+    <div class="day-card">
+      <div class="day-num">01</div>
+      <div class="day-date">Friday · 24 July</div>
+      <h3>Arrivals & Sundown Sangria</h3>
+      <ul>
+        <li><span class="time">AM</span><span>Flights into Valencia, check into Airbnb</span></li>
+        <li><span class="time">2 PM</span><span>Welcome lunch + matching tees reveal</span></li>
+        <li><span class="time">5 PM</span><span>Beach golden hour at Malvarrosa</span></li>
+        <li><span class="time">8 PM</span><span>Tapas + sangria crawl, Ruzafa</span></li>
+        <li><span class="time">11 PM</span><span>Rooftop cocktails + Games Night (3 games ✨)</span></li>
+      </ul>
+    </div>
+    <div class="day-card">
+      <div class="day-num">02</div>
+      <div class="day-date">Saturday · 25 July</div>
+      <h3>Beach, Boat & Boogie</h3>
+      <ul>
+        <li><span class="time">10 AM</span><span>Brunch at home + hen photo shoot</span></li>
+        <li><span class="time">12 PM</span><span>Catamaran cruise (the big one 🛥)</span></li>
+        <li><span class="time">5 PM</span><span>Spa / siesta hour</span></li>
+        <li><span class="time">8 PM</span><span>Group dinner — paella by the marina</span></li>
+        <li><span class="time">11 PM</span><span>Club night</span></li>
+      </ul>
+    </div>
+    <div class="day-card">
+      <div class="day-num">03</div>
+      <div class="day-date">Sunday · 26 July</div>
+      <h3>Slow & Sentimental</h3>
+      <ul>
+        <li><span class="time">11 AM</span><span>Lazy brunch + memory book exchange</span></li>
+        <li><span class="time">1 PM</span><span>Pool day / City of Arts & Sciences walk</span></li>
+        <li><span class="time">4 PM</span><span>Pack & airport transfers</span></li>
+        <li><span class="time">PM</span><span>Flights home 💔</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Itinerary sign-off panel -->
+  <div class="signoff-panel">
+    <div class="signoff-head">
+      <div>
+        <div class="signoff-label">Itinerary sign-off</div>
+        <h3>Once all 9 hens have ticked off — Changavy can start splitting bookings.</h3>
+      </div>
+      <div class="signoff-count" id="signoffCount">0 / 9 signed off</div>
+    </div>
+    <div class="group-grid" id="itinSignoff"></div>
+  </div>
+
+  <!-- Dietary requirements form -->
+  <div class="diet-panel">
+    <div class="signoff-head">
+      <div>
+        <div class="signoff-label">Dietary requirements 🍽</div>
+        <h3>Add yours so we can book restaurants with everyone in mind.</h3>
+      </div>
+      <div class="signoff-count" id="dietCount">0 / 10 filled in</div>
+    </div>
+    <div class="diet-grid" id="dietGrid"></div>
+  </div>
+</section>
+<section class="mc-sec" id="mission-control">
+  <div class="section-header">
+    <h2 class="section-title">mission <em>control</em>.</h2>
+    <p class="section-sub">Toggle between phases (what's due when) and people (who owns what). Tap any phase or person to filter the tasks below.</p>
+  </div>
+
+  <!-- Overview cards -->
+  <div class="mc-overview">
+    <div class="mc-card">
+      <div class="mc-label">Overall progress</div>
+      <div class="mc-num"><span id="mcPct">0</span><span class="small">%</span></div>
+      <div class="mc-sub"><span id="mcDoneTotal">0 of 0</span> tasks done</div>
+      <div class="mc-mini-bar"><div class="mc-mini-bar-fill" id="mcMiniBar" style="width:0%"></div></div>
+    </div>
+    <div class="mc-card">
+      <div class="mc-label">Outstanding</div>
+      <div class="mc-num" id="mcOutstanding">0</div>
+      <div class="mc-sub">tasks still to action across the whole plan</div>
+    </div>
+    <div class="mc-card">
+      <div class="mc-label">Due this week</div>
+      <div class="mc-num" id="mcDueWeek">0</div>
+      <div class="mc-sub">deadlines landing in the next 7 days</div>
+    </div>
+    <div class="mc-card fires">
+      <div class="mc-label">🔥 Immediate fires</div>
+      <div class="mc-num" id="mcFires">0</div>
+      <div class="mc-sub">must-do-now items for this weekend</div>
+    </div>
+  </div>
+
+  <!-- View toggle -->
+  <div class="view-toggle">
+    <button class="view-btn active" id="phaseViewBtn" onclick="switchView('phase')">📅 By phase</button>
+    <button class="view-btn" id="peopleViewBtn" onclick="switchView('people')">👯‍♀️ By person</button>
+  </div>
+
+  <!-- Phase view -->
+  <div id="phaseView">
+    <div class="phase-bar" id="phaseBar"></div>
+    <div class="phase-detail">
+      <div>
+        <h3 id="phaseTitle">Click a phase to see details</h3>
+        <p id="phaseDesc">Tap any phase above to filter the task list and see deadlines.</p>
+      </div>
+      <div class="deadline" id="phaseDeadline">All phases</div>
+    </div>
+  </div>
+
+  <!-- People view -->
+  <div id="peopleView" style="display:none;">
+    <div class="people-grid" id="peopleGrid"></div>
+  </div>
+</section>
+
+<!-- TASKS -->
+<section class="tasks-sec" id="tasks">
+  <div class="tasks-wrap">
+    <div class="section-header" style="margin-bottom: 40px;">
+      <h2 class="section-title">the <em>tasks</em>.</h2>
+      <p class="section-sub">Ordered by priority. Tick yourself off — your progress saves automatically. Need a new task? Hit the "+ Add task" button.</p>
+    </div>
+
+    <div id="filterBanner" class="filter-banner">Showing all tasks</div>
+
+    <div class="filter-row">
+      <div class="filter-chip active" onclick="filterTasks('all', this)">All</div>
+      <div class="filter-chip" onclick="filterTasks('open', this)">Open</div>
+      <div class="filter-chip" onclick="filterTasks('done', this)">Done</div>
+      <div class="filter-chip" onclick="filterTasks('urgent', this)">⚡ Fires</div>
+      <div class="filter-chip" onclick="filterTasks('Logistics', this)">Logistics</div>
+      <div class="filter-chip" onclick="filterTasks('Accommodation', this)">Accommodation</div>
+      <div class="filter-chip" onclick="filterTasks('Itinerary', this)">Itinerary</div>
+      <div class="filter-chip" onclick="filterTasks('Games', this)">Games</div>
+      <div class="filter-chip" onclick="filterTasks('Decor', this)">Decor</div>
+      <div class="filter-chip" onclick="filterTasks('Comms', this)">Comms</div>
+      <div class="filter-chip" onclick="filterTasks('Budget', this)">Budget</div>
+      <div class="filter-chip" onclick="filterTasks('Surprises', this)">Surprises</div>
+      <button class="add-task-btn" onclick="openAddTaskModal()">+ Add task</button>
+    </div>
+
+    <div class="task-grid" id="taskGrid"></div>
+  </div>
+</section>
+
+<!-- ADD TASK MODAL -->
+<div class="modal-overlay" id="addTaskModal">
+  <div class="modal">
+    <h3>Add a new task</h3>
+    <p>Anyone can add a task. It saves to the shared sheet (if connected) or locally.</p>
+    <div class="form-row">
+      <label>Action (what needs doing)</label>
+      <input type="text" id="newAction" placeholder="e.g. Find face-paint for space night" />
+    </div>
+    <div class="form-row">
+      <label>Description</label>
+      <textarea id="newDesc" placeholder="Any extra detail or links"></textarea>
+    </div>
+    <div class="form-row">
+      <label>Category</label>
+      <select id="newCat">
+        <option>Logistics</option><option>Accommodation</option>
+        <option>Itinerary</option><option>Games</option>
+        <option>Decor</option><option>Comms</option>
+        <option>Budget</option><option>Surprises</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Owner</label>
+      <select id="newOwner">
+        <option>TBD — claim me!</option>
+        <option>Amruni</option><option>Anika</option><option>Chalu</option>
+        <option>Changavy</option><option>Karen</option><option>Nikita</option>
+        <option>Sam</option><option>Sanjana</option><option>Sim</option>
+        <option>Sim & Amruni</option>
+        <option>Sanjana & Chalu</option>
+        <option>Group action (everyone ticks)</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Phase</label>
+      <select id="newPhase">
+        <option value="this-weekend">Phase 01 — This weekend</option>
+        <option value="late-may">Phase 02 — Late May</option>
+        <option value="june">Phase 03 — June</option>
+        <option value="early-july">Phase 04 — Early July</option>
+        <option value="hen-week">Phase 05 — Hen week</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Deadline (e.g. Sun 15 June)</label>
+      <input type="text" id="newDeadline" placeholder="Sun 15 June" />
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeAddTaskModal()">Cancel</button>
+      <button class="modal-save" onclick="saveNewTask()">Add task ✦</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">aish's hen <span>✦</span> valencia</div>
+  <p>made with <span class="heart">♥</span> for our cosmic beach girl · 24–26 July 2026</p>
+</footer>
+
+<script>
+  // ====================================================================
+  // GOOGLE SHEETS BACKEND CONFIG
+  // ====================================================================
+  // Paste your Apps Script Web App URL here once you've deployed it.
+  // (See SETUP-INSTRUCTIONS.md for the script.)
+  // If left blank, the page falls back to localStorage (local-only mode).
+  const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzcrdGokSLlWN9wbc5_eJyTHfKt_8TePKbf_A-7Zj6Ez7cuxl688CDSit13_wbtfSANug/exec';  // <-- Your Apps Script Web App URL
+  // ====================================================================
+
+  // ========= CORE DATA =========
+  const HEN_START = new Date('2026-07-24T00:00:00');
+  const HENS = ['Amruni', 'Anika', 'Chalu', 'Changavy', 'Karen', 'Nikita', 'Sam', 'Sanjana', 'Sim'];
+  // Aish excluded from action lists (surprise hen) — others book her flight + hotel + everything
+
+  // People & roles — alphabetical, with fun titles
+  const PEOPLE = [
+    { name: 'Aish',     role: 'The Bride',           emoji: '👰‍♀️', bride: true },
+    { name: 'Amruni',   role: 'Social Secretary',    emoji: '✨', bride: false },
+    { name: 'Anika',    role: 'Merch Maven',         emoji: '👕', bride: false },
+    { name: 'Chalu',    role: 'Co-Head of Comms',    emoji: '📣', bride: false },
+    { name: 'Changavy', role: 'Itinerary Astronaut', emoji: '🚀', bride: false },
+    { name: 'Karen',    role: 'Cosmic Concierge',    emoji: '🏠', bride: false },
+    { name: 'Nikita',   role: 'Glitter General',     emoji: '✨', bride: false },
+    { name: 'Sam',      role: 'Survival Captain',    emoji: '🆘', bride: false },
+    { name: 'Sanjana',  role: 'Co-Head of Comms',    emoji: '📣', bride: false },
+    { name: 'Sim',      role: 'Social Secretary',    emoji: '✨', bride: false }
+  ];
+
+  // Phases
+  const PHASES = {
+    'this-weekend': {
+      num: '01', name: 'This weekend',
+      title: 'This weekend — lock the foundation',
+      desc: 'Flight links shared, Airbnb shortlist started, comms plan, dietary form sent.',
+      deadline: 'Sun 25 May', dateLabel: '24–25 May'
+    },
+    'late-may': {
+      num: '02', name: 'Late May / Early June',
+      title: 'Late May — confirm bookings',
+      desc: 'Flights booked, Airbnbs voted on and booked, itinerary signed off by group.',
+      deadline: 'Sun 7 June', dateLabel: '26 May – 7 Jun'
+    },
+    'june': {
+      num: '03', name: 'June',
+      title: 'June — bookings month',
+      desc: 'Big-ticket bookings: catamaran, dinner, club, tapas crawl. Comms plan to Aish starts.',
+      deadline: 'Sun 28 June', dateLabel: 'Bookings month'
+    },
+    'early-july': {
+      num: '04', name: 'Early July',
+      title: 'Early July — final prep',
+      desc: 'Games designed, memory book assembled, transfers booked, Aish briefed.',
+      deadline: 'Sun 20 July', dateLabel: '1–20 Jul'
+    },
+    'hen-week': {
+      num: '05', name: 'Hen week',
+      title: 'Hen week — pack & go',
+      desc: 'Emergency kit ready, dietary reqs locked, final reminders. Lift-off!',
+      deadline: 'Thu 23 July', dateLabel: '21–26 Jul'
+    }
+  };
+
+  // FLIGHT SEARCH LINKS (London → Valencia 24-26 July 2026)
+  // These are search-link templates that pre-fill the dates on each site.
+  const FLIGHT_LINKS = {
+    skyscanner: 'https://www.skyscanner.net/transport/flights/lond/vlc/260724/260726/?adults=1&children=0&adultsv2=1&childrenv2=&infants=0&cabinclass=economy',
+    googleFlights: 'https://www.google.com/travel/flights?q=Flights%20to%20Valencia%20from%20London%20on%202026-07-24%20returning%202026-07-26',
+    kayak: 'https://www.kayak.com/flights/LON-VLC/2026-07-24/2026-07-26',
+    ryanair: 'https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&dateOut=2026-07-24&dateIn=2026-07-26&originIph=STN&destinationIph=VLC&isReturn=true',
+    easyjet: 'https://www.easyjet.com/en/cheap-flights/uk/spain/valencia'
+  };
+
+  // TASKS — ordered by priority
+  const DEFAULT_TASKS = [
+    // Phase 1 — This weekend
+    { n: 1, cat: 'Logistics', action: 'Book your flight (London → Valencia)', desc: 'Departing Fri 24 Jul (morning), return Sun 26 Jul (evening). Compare prices below. Each hen books her own — confirm in chat with a screenshot. Aish\'s flight will be booked separately as a surprise (don\'t mention to her).', owner: null, type: 'group', phase: 'this-weekend', deadline: 'Sun 25 May', urgent: true, done: false, exclude: ['Aish'], hasFlightLinks: true },
+    { n: 2, cat: 'Accommodation', action: 'Shortlist 3 Airbnbs', desc: 'Sleeps 10+, near beach or Ruzafa, pool a plus, max ~€60pppn. Post photos + links in the group chat.', owner: 'Karen', type: 'single', phase: 'this-weekend', deadline: 'Sun 1 June', urgent: true, done: false },
+    { n: 3, cat: 'Itinerary', action: 'Draft itinerary v1', desc: '3-day plan with anchor activities — for group sign-off in Phase 2. Sign-off tick-list lives in the Itinerary section above.', owner: 'Changavy', type: 'single', phase: 'this-weekend', deadline: 'Sun 25 May', urgent: true, done: false },
+    { n: 4, cat: 'Comms', action: 'Fill in your dietary requirements', desc: 'The form is built into this site — scroll up to the Itinerary section. Everyone fills in their own row so we can book restaurants accordingly.', owner: null, type: 'group', phase: 'this-weekend', deadline: 'Sun 1 June', urgent: true, done: false, exclude: [], hasDietForm: true },
+
+    // Phase 2 — Late May / Early June
+    { n: 5, cat: 'Itinerary', action: 'All hens sign off on itinerary', desc: 'Read Changavy\'s draft above, tick yourself off in the sign-off panel once you\'re happy. We can\'t proceed to bookings until all 9 names are ticked.', owner: null, type: 'group', phase: 'late-may', deadline: 'Wed 3 June', urgent: false, done: false, exclude: ['Aish'] },
+    { n: 6, cat: 'Accommodation', action: 'Vote on Airbnb shortlist', desc: 'Poll in the chat — each hen picks her top choice from Karen\'s 3.', owner: null, type: 'group', phase: 'late-may', deadline: 'Sun 7 June', urgent: false, done: false, exclude: ['Aish'] },
+    { n: 7, cat: 'Itinerary', action: 'Split up agreed itinerary into bookings', desc: 'Once itinerary is signed off, volunteers claim a booking each (cruise, dinner, club, tapas). Post in chat to claim.', owner: 'Changavy', type: 'single', phase: 'late-may', deadline: 'Sun 7 June', urgent: false, done: false },
+
+    // Phase 3 — June
+    { n: 8, cat: 'Accommodation', action: 'Book the Airbnb', desc: 'Whichever wins the vote — Changavy to book, deposit collected via Splitwise.', owner: 'Changavy', type: 'single', phase: 'june', deadline: 'Sun 14 June', urgent: false, done: false },
+    { n: 9, cat: 'Comms', action: 'Set up Aish-comms WhatsApp + start drip-feed plan', desc: 'Create a group chat with Aish for logistics. Begin the comms plan: tease the destination → packing list 1 month before → final brief 1 week before.', owner: 'Sanjana & Chalu', type: 'single', phase: 'june', deadline: 'Mid June', urgent: false, done: false, hasCommsPlan: true },
+    { n: 10, cat: 'Budget', action: 'Set up Splitwise group', desc: 'Add all hens, agree currency, set rules for shared vs individual costs.', owner: 'Nikita', type: 'single', phase: 'june', deadline: 'Sun 14 June', urgent: false, done: false },
+    { n: 11, cat: 'Itinerary', action: 'Book Saturday catamaran cruise', desc: '~4hrs Saturday afternoon, with drinks, 10 spots.', owner: 'Anika', type: 'single', phase: 'june', deadline: 'Sun 21 June', urgent: false, done: false },
+    { n: 12, cat: 'Itinerary', action: 'Book Saturday paella dinner', desc: 'Marina-side restaurant, table for 10, dietary reqs from form above.', owner: null, type: 'single', phase: 'june', deadline: 'Sun 21 June', urgent: false, done: false },
+    { n: 13, cat: 'Itinerary', action: 'Book Saturday club / night out', desc: 'Table, guest list, bottle service if budget allows.', owner: null, type: 'single', phase: 'june', deadline: 'Sun 21 June', urgent: false, done: false },
+    { n: 14, cat: 'Itinerary', action: 'Book Friday tapas + rooftop crawl', desc: '2 stops, Ruzafa area, walkable, reservations for 10.', owner: null, type: 'single', phase: 'june', deadline: 'Sun 28 June', urgent: false, done: false },
+
+    // Phase 4 — Early July
+    { n: 15, cat: 'Decor', action: 'Order matching hen T-shirts', desc: 'Collect sizes from all 10 hens, design a fun slogan (beach × space pun?), order with enough lead time. Pink + glitter encouraged.', owner: 'Anika', type: 'single', phase: 'early-july', deadline: 'Sun 6 July', urgent: false, done: false },
+    { n: 16, cat: 'Decor', action: 'Set dress code per night', desc: 'Matching tees day 1, beach-glam day 2, space-pink night 2. Share Pinterest board with the group.', owner: 'Chalu', type: 'single', phase: 'early-july', deadline: 'Sun 6 July', urgent: false, done: false },
+    { n: 17, cat: 'Decor', action: 'Order decorations & props pack', desc: 'Sashes, veil, banners, polaroid, balloons, sparklers, photo backdrop.', owner: 'Nikita', type: 'single', phase: 'early-july', deadline: 'Sun 6 July', urgent: false, done: false },
+    { n: 18, cat: 'Games', action: 'Design 1 games evening (3 games)', desc: 'Friday night rooftop. 3 hen games with prizes, prompts, props list.', owner: 'Sim & Amruni', type: 'single', phase: 'early-july', deadline: 'Sun 13 July', urgent: false, done: false },
+    { n: 19, cat: 'Surprises', action: 'Compile memory book / letters from family', desc: 'Reach out to family + close friends not coming. Collect letters, photos, videos. Present at Sunday brunch.', owner: 'Sim & Amruni', type: 'single', phase: 'early-july', deadline: 'Sun 13 July', urgent: false, done: false },
+    { n: 20, cat: 'Logistics', action: 'Book airport transfers / party van', desc: 'Pre-book vans for arrivals, departures, club nights.', owner: 'Karen', type: 'single', phase: 'early-july', deadline: 'Sun 13 July', urgent: false, done: false },
+    { n: 21, cat: 'Comms', action: 'Send Aish her final packing list + dress codes', desc: 'Day-by-day what to bring. Per the comms plan: this is the 1-month-before drop.', owner: 'Sanjana & Chalu', type: 'single', phase: 'early-july', deadline: 'Sun 20 July', urgent: false, done: false },
+
+    // Phase 5 — Hen week
+    { n: 22, cat: 'Decor', action: 'Pack hen emergency kit', desc: 'Hangover supplies, sun cream, plasters, chargers, painkillers, glitter, tissues.', owner: 'Sam', type: 'single', phase: 'hen-week', deadline: 'Thu 23 July', urgent: false, done: false },
+    { n: 23, cat: 'Logistics', action: 'Travel insurance nudge', desc: 'One-line reminder. Each hen confirms she\'s sorted hers.', owner: null, type: 'group', phase: 'hen-week', deadline: 'Wed 22 July', urgent: false, done: false, exclude: ['Aish'] }
+  ];
+
+  // ========= STATE =========
+  let TASKS = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+  let groupCheckState = {};
+  let itinSignoff = {}; // hen name -> true/false
+  let dietData = {}; // hen name -> { tags: [], notes: '' }
+  let viewMode = 'phase';
+  let selection = { type: 'chip', value: 'all' };
+
+  // Diet options
+  const DIET_TAGS = ['Vegetarian', 'Vegan', 'Pescatarian', 'Gluten-free', 'Dairy-free', 'Nut allergy', 'Shellfish allergy', 'Halal', 'Kosher', 'No restrictions'];
+
+  // All hens including Aish, alphabetical (for itinerary sign-off + diet form)
+  const ALL_HENS_ALPHA = ['Aish', 'Amruni', 'Anika', 'Chalu', 'Changavy', 'Karen', 'Nikita', 'Sam', 'Sanjana', 'Sim'];
+
+  // ========= COUNTDOWN =========
+  function updateCountdown() {
+    const now = new Date();
+    const diff = HEN_START - now;
+    if (diff <= 0) {
+      ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = '0');
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff / 3600000) % 24);
+    const mins = Math.floor((diff / 60000) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+  function setToday() {
+    const now = new Date();
+    const opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+    document.getElementById('todayPill').textContent = 'Today · ' + now.toLocaleDateString('en-GB', opts);
+  }
+
+  // ========= DATE PARSING =========
+  const MONTHS = { Jan:0, Feb:1, Mar:2, Apr:3, May:4, Jun:5, June:5, Jul:6, July:6, Aug:7, Sep:8, Oct:9, Nov:10, Dec:11 };
+  function parseDeadline(str) {
+    if (!str || str === 'Done') return null;
+    const m = str.match(/(\d{1,2})\s+(\w+)/);
+    if (!m) return null;
+    const day = parseInt(m[1]);
+    const monKey = Object.keys(MONTHS).find(k => m[2].startsWith(k));
+    if (!monKey) return null;
+    return new Date(2026, MONTHS[monKey], day);
+  }
+  function enrichTasks() {
+    TASKS.forEach(t => {
+      const d = parseDeadline(t.deadline);
+      t.dueDateObj = d;
+      t.dueDateISO = d ? d.toISOString().slice(0, 10) : 'done';
+    });
+  }
+
+  // ========= INITIALS =========
+  function initials(name) {
+    if (!name) return '?';
+    return name.split(/[\s&]+/).filter(p => p).map(p => p[0]).join('').slice(0, 2).toUpperCase();
+  }
+
+  // ========= RENDER PHASES =========
+  function renderPhases() {
+    const bar = document.getElementById('phaseBar');
+    bar.innerHTML = Object.entries(PHASES).map(([key, p]) => {
+      const count = TASKS.filter(t => t.phase === key && !t.done).length;
+      return `
+        <div class="phase" data-phase="${key}" onclick="selectPhase(this)">
+          <div class="phase-num">${p.num}</div>
+          <div class="phase-name">${p.name}</div>
+          <div class="phase-label">${p.dateLabel}</div>
+          <div class="phase-count">${count === 0 ? 'all done ✓' : count + ' task' + (count > 1 ? 's' : '')}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ========= RENDER PEOPLE =========
+  function renderPeople() {
+    const grid = document.getElementById('peopleGrid');
+    grid.innerHTML = PEOPLE.map(p => {
+      const personTasks = TASKS.filter(t =>
+        t.owner === p.name ||
+        (t.owner && t.owner.includes(p.name) && t.owner.includes('&'))
+      );
+      const done = personTasks.filter(t => t.done).length;
+      const total = personTasks.length;
+      let cardClass = 'person-card';
+      if (p.bride) cardClass += ' bride';
+      const roleWithEmoji = `${p.role} ${p.emoji || ''}`.trim();
+      if (p.bride) {
+        return `
+          <div class="${cardClass}" onclick="filterByPerson('${p.name}')">
+            <div class="person-head">
+              <div class="person-avatar">A</div>
+              <div>
+                <div class="person-name">${p.name}</div>
+                <div class="person-role">${roleWithEmoji}</div>
+              </div>
+            </div>
+            <div class="person-tasks">
+              <div class="person-task-mini">
+                <span>🥂</span>
+                <span>Just show up. We've got you 💕</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="${cardClass}" onclick="filterByPerson('${p.name}')">
+          <div class="person-head">
+            <div class="person-avatar">${initials(p.name)}</div>
+            <div>
+              <div class="person-name">${p.name}</div>
+              <div class="person-role">${roleWithEmoji}</div>
+            </div>
+          </div>
+          <div class="person-tasks">
+            ${personTasks.length === 0
+              ? '<div class="person-task-mini"><span>—</span><span>No tasks assigned yet</span></div>'
+              : personTasks.map(t => `
+                  <div class="person-task-mini ${t.done ? 'done' : ''}">
+                    <span class="pn">#${t.n}</span>
+                    <span>${t.action}</span>
+                  </div>
+                `).join('')
+            }
+          </div>
+          <div class="person-stats">
+            <span class="stat">${done}/${total} done</span>
+            <span class="stat">${total - done} open</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ========= RENDER ITINERARY SIGN-OFF =========
+  function renderSignoff() {
+    const grid = document.getElementById('itinSignoff');
+    if (!grid) return;
+    // Sign-off is for the 9 non-bride hens (Aish doesn't sign off her own surprise)
+    const signers = ALL_HENS_ALPHA.filter(n => n !== 'Aish');
+    const signedCount = signers.filter(n => itinSignoff[n]).length;
+    grid.innerHTML = signers.map(name => `
+      <div class="person-check ${itinSignoff[name] ? 'checked' : ''}" onclick="toggleSignoff('${name}')">
+        <div class="mini-check"></div>
+        <span>${name}</span>
+      </div>
+    `).join('');
+    const countEl = document.getElementById('signoffCount');
+    countEl.textContent = `${signedCount} / 9 signed off`;
+    countEl.classList.toggle('complete', signedCount === 9);
+  }
+  function toggleSignoff(name) {
+    itinSignoff[name] = !itinSignoff[name];
+    saveState();
+    renderSignoff();
+  }
+
+  // ========= RENDER DIETARY FORM =========
+  function renderDiet() {
+    const grid = document.getElementById('dietGrid');
+    if (!grid) return;
+    let filled = 0;
+    grid.innerHTML = ALL_HENS_ALPHA.map(name => {
+      const data = dietData[name] || { tags: [], notes: '' };
+      const isFilled = data.tags.length > 0 || data.notes;
+      if (isFilled) filled++;
+      const isBride = name === 'Aish';
+      return `
+        <div class="diet-row ${isFilled ? 'filled' : ''} ${isBride ? 'bride' : ''}">
+          <div class="diet-row-head">
+            <div class="avatar">${initials(name)}</div>
+            <div class="diet-row-name">${name}${isBride ? ' 👰‍♀️' : ''}</div>
+          </div>
+          <div class="diet-tags">
+            ${DIET_TAGS.map(tag => `
+              <div class="diet-tag ${data.tags.includes(tag) ? 'active' : ''}"
+                   onclick="toggleDietTag('${name}', '${tag}')">${tag}</div>
+            `).join('')}
+          </div>
+          <textarea class="diet-notes" placeholder="Other notes or allergies..."
+                    onchange="updateDietNotes('${name}', this.value)">${data.notes || ''}</textarea>
+        </div>
+      `;
+    }).join('');
+    const countEl = document.getElementById('dietCount');
+    countEl.textContent = `${filled} / 10 filled in`;
+    countEl.classList.toggle('complete', filled === 10);
+  }
+  function toggleDietTag(name, tag) {
+    if (!dietData[name]) dietData[name] = { tags: [], notes: '' };
+    const idx = dietData[name].tags.indexOf(tag);
+    if (idx > -1) dietData[name].tags.splice(idx, 1);
+    else dietData[name].tags.push(tag);
+    saveState();
+    renderDiet();
+  }
+  function updateDietNotes(name, val) {
+    if (!dietData[name]) dietData[name] = { tags: [], notes: '' };
+    dietData[name].notes = val;
+    saveState();
+    // Don't re-render — preserves textarea focus
+    const countEl = document.getElementById('dietCount');
+    const filled = ALL_HENS_ALPHA.filter(n => {
+      const d = dietData[n] || { tags: [], notes: '' };
+      return d.tags.length > 0 || d.notes;
+    }).length;
+    countEl.textContent = `${filled} / 10 filled in`;
+    countEl.classList.toggle('complete', filled === 10);
+  }
+
+  function renderTasks() {
+    const grid = document.getElementById('taskGrid');
+    grid.innerHTML = '';
+    TASKS.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'task-card' + (t.done ? ' done' : '');
+      card.dataset.num = t.n;
+      card.dataset.cat = t.cat;
+      card.dataset.urgent = t.urgent;
+      card.dataset.phase = t.phase;
+      card.dataset.done = t.done;
+      card.dataset.dueDate = t.dueDateISO || 'done';
+      card.dataset.owner = t.owner || '';
+
+      let deadlineClass = '';
+      if (t.done) deadlineClass = 'done';
+      else if (t.urgent) deadlineClass = 'urgent';
+      else if (t.phase === 'late-may') deadlineClass = 'soon';
+
+      let inner = `
+        <div class="task-head">
+          <div class="task-num">${t.n}</div>
+          <span class="task-category cat-${t.cat}">${t.cat}</span>
+          <div class="task-action">${t.action}</div>
+          <div class="task-deadline ${deadlineClass}">${t.deadline}</div>
+        </div>
+        <div class="task-meta-row">
+          <div class="task-desc">
+            ${t.desc}
+            ${t.hasFlightLinks ? `
+              <div class="task-links">
+                <a class="task-link" href="${FLIGHT_LINKS.skyscanner}" target="_blank" rel="noopener">✈ Skyscanner</a>
+                <a class="task-link alt" href="${FLIGHT_LINKS.googleFlights}" target="_blank" rel="noopener">Google Flights</a>
+                <a class="task-link alt" href="${FLIGHT_LINKS.kayak}" target="_blank" rel="noopener">Kayak</a>
+                <a class="task-link" href="${FLIGHT_LINKS.ryanair}" target="_blank" rel="noopener">Ryanair (STN→VLC)</a>
+                <a class="task-link alt" href="${FLIGHT_LINKS.easyjet}" target="_blank" rel="noopener">easyJet</a>
+              </div>
+            ` : ''}
+            ${t.hasDietForm ? `
+              <div class="task-links">
+                <a class="task-link" href="#itinerary" onclick="document.getElementById('itinerary').scrollIntoView({behavior:'smooth'});return false;">📋 Open dietary form ↑</a>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+        ${t.hasCommsPlan ? `
+          <div class="comms-plan">
+            <strong>Comms drip-feed plan to Aish:</strong>
+            <ul>
+              <li><strong>Now → Mid June:</strong> tease ("we have something fun planned 👀")</li>
+              <li><strong>Mid June:</strong> set up shared Aish-WhatsApp, share dates only</li>
+              <li><strong>~1 month before (Mid-late June):</strong> reveal destination + send packing list</li>
+              <li><strong>2 weeks before:</strong> share dress code per night</li>
+              <li><strong>1 week before:</strong> final brief — timings, what to expect, what's a surprise</li>
+            </ul>
+          </div>
+        ` : ''}
+      `;
+
+      if (t.type === 'group') {
+        // exclude undefined → default ['Aish'] (skip the bride)
+        // exclude = []         → include everyone (e.g. dietary form for all 10)
+        // exclude = [names]    → skip listed names
+        const excludeList = t.exclude === undefined ? ['Aish'] : t.exclude;
+        const eligible = ALL_HENS_ALPHA.filter(h => !excludeList.includes(h));
+        const checked = groupCheckState[t.n] || [];
+        inner += `<div class="group-actions">
+          <div class="group-actions-label">Each hen ticks themselves off:</div>
+          <div class="group-grid">
+            ${eligible.map(name => `
+              <div class="person-check ${checked.includes(name) ? 'checked' : ''}" onclick="toggleGroupCheck(${t.n}, '${name}')">
+                <div class="mini-check"></div>
+                <span>${name}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="group-progress">${checked.length}/${eligible.length} done${excludeList.includes('Aish') ? ' · Aish handled separately' : ''}</div>
+        </div>`;
+      } else {
+        const ownerDisplay = t.owner || 'TBD — claim me!';
+        inner += `<div class="task-check-row">
+          <div class="task-owner-single">
+            <span class="label">Owner</span>
+            <span class="avatar">${initials(ownerDisplay)}</span>
+            <span>${ownerDisplay}</span>
+          </div>
+          <button class="mark-done-btn" onclick="toggleTaskDone(${t.n})">${t.done ? '✓ Done' : 'Mark done'}</button>
+        </div>`;
+      }
+
+      card.innerHTML = inner;
+      grid.appendChild(card);
+    });
+    updateAllStats();
+    applyFilter();
+  }
+
+  // ========= ACTIONS =========
+  function toggleTaskDone(n) {
+    const t = TASKS.find(x => x.n === n);
+    t.done = !t.done;
+    saveState();
+    renderTasks();
+    renderPhases();
+    renderPeople();
+  }
+  function toggleGroupCheck(n, name) {
+    if (!groupCheckState[n]) groupCheckState[n] = [];
+    const idx = groupCheckState[n].indexOf(name);
+    if (idx > -1) groupCheckState[n].splice(idx, 1);
+    else groupCheckState[n].push(name);
+    const t = TASKS.find(x => x.n === n);
+    const excludeList = t.exclude === undefined ? ['Aish'] : t.exclude;
+    const eligible = ALL_HENS_ALPHA.filter(h => !excludeList.includes(h));
+    t.done = (groupCheckState[n].length === eligible.length);
+    saveState();
+    renderTasks();
+    renderPhases();
+    renderPeople();
+  }
+
+  // ========= FILTER =========
+  function filterTasks(f, btn) {
+    selection = { type: 'chip', value: f };
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+    applyFilter();
+  }
+  function filterByPerson(name) {
+    selection = { type: 'person', value: name };
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+    applyFilter();
+    setTimeout(() => document.getElementById('tasks').scrollIntoView({ behavior: 'smooth' }), 100);
+  }
+  function selectPhase(el) {
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    const key = el.dataset.phase;
+    const p = PHASES[key];
+    document.getElementById('phaseTitle').textContent = p.title;
+    document.getElementById('phaseDesc').textContent = p.desc;
+    document.getElementById('phaseDeadline').textContent = 'Deadline: ' + p.deadline;
+    selection = { type: 'phase', value: key };
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    applyFilter();
+    setTimeout(() => document.getElementById('tasks').scrollIntoView({ behavior: 'smooth' }), 100);
+  }
+  function applyFilter() {
+    const banner = document.getElementById('filterBanner');
+    let txt = '';
+    if (selection.type === 'chip') {
+      const f = selection.value;
+      if (f === 'all') txt = 'Showing all tasks';
+      else if (f === 'open') txt = 'Showing open tasks';
+      else if (f === 'done') txt = 'Showing done tasks';
+      else if (f === 'urgent') txt = '⚡ Showing this-weekend urgent tasks';
+      else txt = `Showing ${f} tasks`;
+    } else if (selection.type === 'phase') {
+      txt = `📅 ${PHASES[selection.value].title.split(' — ')[0]}`;
+    } else if (selection.type === 'person') {
+      txt = `👯‍♀️ Tasks owned by ${selection.value}`;
+    }
+    banner.textContent = txt;
+    document.querySelectorAll('.task-card').forEach(card => {
+      const isDone = card.dataset.done === 'true';
+      const isUrgent = card.dataset.urgent === 'true';
+      const cat = card.dataset.cat;
+      const phase = card.dataset.phase;
+      const owner = card.dataset.owner;
+      let show = true;
+      if (selection.type === 'chip') {
+        const f = selection.value;
+        if (f === 'all') show = true;
+        else if (f === 'open') show = !isDone;
+        else if (f === 'done') show = isDone;
+        else if (f === 'urgent') show = isUrgent && !isDone;
+        else show = cat === f;
+      } else if (selection.type === 'phase') {
+        show = phase === selection.value;
+      } else if (selection.type === 'person') {
+        show = owner.includes(selection.value);
+      }
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+
+  // ========= VIEW TOGGLE =========
+  function switchView(mode) {
+    viewMode = mode;
+    document.getElementById('phaseViewBtn').classList.toggle('active', mode === 'phase');
+    document.getElementById('peopleViewBtn').classList.toggle('active', mode === 'people');
+    document.getElementById('phaseView').style.display = mode === 'phase' ? 'block' : 'none';
+    document.getElementById('peopleView').style.display = mode === 'people' ? 'block' : 'none';
+    if (mode === 'people') renderPeople();
+  }
+
+  // ========= STATS =========
+  function updateAllStats() {
+    const total = TASKS.length;
+    const done = TASKS.filter(t => t.done).length;
+    const left = total - done;
+    const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+    document.getElementById('mcPct').textContent = pct;
+    document.getElementById('mcDoneTotal').textContent = `${done} of ${total}`;
+    document.getElementById('mcMiniBar').style.width = pct + '%';
+    document.getElementById('mcOutstanding').textContent = left;
+
+    const now = new Date(); now.setHours(0,0,0,0);
+    const wEnd = new Date(now); wEnd.setDate(now.getDate() + 7);
+    const dueThisWeek = TASKS.filter(t =>
+      !t.done && t.dueDateObj && t.dueDateObj >= now && t.dueDateObj <= wEnd
+    ).length;
+    document.getElementById('mcDueWeek').textContent = dueThisWeek;
+
+    const fires = TASKS.filter(t => t.urgent && !t.done).length;
+    document.getElementById('mcFires').textContent = fires;
+  }
+
+  // ========= ADD TASK MODAL =========
+  function openAddTaskModal() {
+    document.getElementById('addTaskModal').classList.add('open');
+  }
+  function closeAddTaskModal() {
+    document.getElementById('addTaskModal').classList.remove('open');
+    ['newAction','newDesc','newDeadline'].forEach(id => document.getElementById(id).value = '');
+  }
+  function saveNewTask() {
+    const action = document.getElementById('newAction').value.trim();
+    if (!action) { alert('Please give the task a title'); return; }
+    const desc = document.getElementById('newDesc').value.trim();
+    const cat = document.getElementById('newCat').value;
+    const ownerSel = document.getElementById('newOwner').value;
+    const phase = document.getElementById('newPhase').value;
+    const deadline = document.getElementById('newDeadline').value.trim() || 'TBD';
+    const isGroup = ownerSel === 'Group action (everyone ticks)';
+    const owner = isGroup ? null : (ownerSel === 'TBD — claim me!' ? null : ownerSel);
+    const maxN = Math.max(...TASKS.map(t => t.n), 0);
+    const newTask = {
+      n: maxN + 1, cat, action, desc, owner,
+      type: isGroup ? 'group' : 'single',
+      phase, deadline,
+      urgent: phase === 'this-weekend', done: false,
+      exclude: isGroup ? ['Aish'] : undefined,
+      _added: true
+    };
+    TASKS.push(newTask);
+    enrichTasks();
+    saveState();
+    closeAddTaskModal();
+    renderTasks();
+    renderPhases();
+    if (viewMode === 'people') renderPeople();
+  }
+
+  // ========= PERSISTENCE: GOOGLE SHEETS OR LOCALSTORAGE =========
+  function saveState() {
+    const payload = {
+      tasks: TASKS.map(t => ({ n: t.n, done: t.done, _added: t._added, ...(t._added ? t : {}) })),
+      groupCheckState: groupCheckState,
+      itinSignoff: itinSignoff,
+      dietData: dietData
+    };
+    // Mark write time so polling skips its next tick (avoids reading back our own write)
+    lastWriteAt = Date.now();
+    lastSyncedHash = JSON.stringify(payload);
+    if (SHEET_API_URL) {
+      fetch(SHEET_API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ action: 'save', payload })
+      }).then(() => setSyncStatus('live', 'Saved · syncing…'))
+        .catch(() => setSyncStatus('local', 'Sync failed — local only'));
+    }
+    try {
+      localStorage.setItem('aish-hen-state', JSON.stringify(payload));
+    } catch(e) {}
+  }
+
+  // ========= POLLING =========
+  // Polls the Google Sheet every 15 seconds for changes from other hens.
+  // Silent — no notifications, no flickering. Only re-renders if data actually changed.
+  let lastSyncedHash = null;
+  let lastWriteAt = 0;
+
+  function shouldSkipPoll() {
+    // Skip if no backend
+    if (!SHEET_API_URL) return true;
+    // Skip if tab is hidden (saves Apps Script quota)
+    if (document.hidden) return true;
+    // Skip if Add Task modal is open (user is mid-typing)
+    if (document.getElementById('addTaskModal').classList.contains('open')) return true;
+    // Skip if a textarea or input is focused (e.g. dietary notes)
+    const active = document.activeElement;
+    if (active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT')) return true;
+    // Skip if we wrote less than 2 seconds ago (avoid read-your-own-write race)
+    if (Date.now() - lastWriteAt < 2000) return true;
+    return false;
+  }
+
+  function pollState() {
+    if (shouldSkipPoll()) return;
+    fetch(SHEET_API_URL + '?action=load')
+      .then(r => r.json())
+      .then(data => {
+        if (!data || !data.payload) return;
+        // Compare to last seen state — only update if different
+        const newHash = JSON.stringify(data.payload);
+        if (newHash === lastSyncedHash) {
+          setSyncStatus('live', 'Synced live ✓');
+          return;
+        }
+        // Re-check focus right before applying — user may have started typing during the fetch
+        const active = document.activeElement;
+        if (active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT')) return;
+        lastSyncedHash = newHash;
+        applyPayload(data.payload);
+        renderAll();
+        setSyncStatus('live', 'Updated · just now');
+      })
+      .catch(() => {
+        setSyncStatus('local', 'Offline — reconnecting…');
+      });
+  }
+
+  function loadState() {
+    // Try Google Sheet first
+    if (SHEET_API_URL) {
+      setSyncStatus('live', 'Connecting…');
+      fetch(SHEET_API_URL + '?action=load')
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.payload) {
+            applyPayload(data.payload);
+            lastSyncedHash = JSON.stringify(data.payload);
+            setSyncStatus('live', 'Synced live ✓');
+          } else {
+            loadLocal();
+            setSyncStatus('local', 'No remote data — local only');
+          }
+          renderAll();
+        })
+        .catch(() => {
+          loadLocal();
+          setSyncStatus('local', 'Offline — using local');
+          renderAll();
+        });
+    } else {
+      loadLocal();
+      setSyncStatus('local', 'Local only (no backend set up)');
+      renderAll();
+    }
+  }
+  function renderAll() {
+    renderTasks();
+    renderPhases();
+    renderSignoff();
+    renderDiet();
+    if (viewMode === 'people') renderPeople();
+  }
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem('aish-hen-state');
+      if (raw) applyPayload(JSON.parse(raw));
+    } catch(e) {}
+  }
+  function applyPayload(p) {
+    if (!p) return;
+    if (p.groupCheckState) groupCheckState = p.groupCheckState;
+    if (p.itinSignoff) itinSignoff = p.itinSignoff;
+    if (p.dietData) dietData = p.dietData;
+    if (p.tasks) {
+      // Update done status for known tasks
+      p.tasks.forEach(saved => {
+        const existing = TASKS.find(t => t.n === saved.n);
+        if (existing) {
+          existing.done = saved.done;
+        } else if (saved._added) {
+          // Re-add user-added task
+          TASKS.push(saved);
+        }
+      });
+      enrichTasks();
+    }
+  }
+  function setSyncStatus(state, label) {
+    const el = document.getElementById('syncStatus');
+    el.classList.remove('live', 'local');
+    el.classList.add(state);
+    document.getElementById('syncLabel').textContent = label;
+  }
+
+  // ========= INIT =========
+  function scrollTo2(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+  setToday();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  enrichTasks();
+  renderPhases();
+  renderTasks();
+  renderSignoff();
+  renderDiet();
+  loadState();
+
+  // Poll the Google Sheet every 15 seconds for changes from other hens
+  setInterval(pollState, 15000);
+
+  // When the user comes back to the tab after it being hidden, poll immediately
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) pollState();
+  });
+
+  // Close modal on overlay click
+  document.getElementById('addTaskModal').addEventListener('click', (e) => {
+    if (e.target.id === 'addTaskModal') closeAddTaskModal();
+  });
+</script>
+
+</body>
+</html>
